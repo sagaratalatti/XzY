@@ -1,0 +1,7 @@
+# Review and resumption
+
+Run `python3 SKILL_DIR/scripts/workflow.py EPISODE_DIR` with actual paths. Read the manifest, reviews/feedback-log.md and the first pending artifact. Output includes the current review and a version digest when ready. Present that artifact, your recommendation, uncertainty and one decision. Save the digest shown for review in the feedback log. A missing required file means draft that file first.
+
+Only after an explicit user decision for that version, run the same command with `--approve NUMBER DIGEST`. Record the user's decision in the feedback log. The command checks order and the cumulative content digest. It records a local decision, without authenticating who made it. Re-run to resume after any interruption. Run with `--check` to inspect a complete draft through storyboard regardless of approval status.
+
+For a correction, preserve changed originals in reviews/history/ under their prior digest before editing. Log the request, files, affected IDs and new digest. A revised research conclusion reopens dialogue and dependent direction. A line change requires rechecking timing, voice, lip movement, captions and both cuts for affected scenes. Retain unaffected files. Approval digests include earlier stages, so later decisions require review again after upstream changes. To restore, copy the requested saved version back and verify the digest. Preserve historical decisions in the log. When pausing, log the next action and unresolved issue.

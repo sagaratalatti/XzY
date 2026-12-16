@@ -1,0 +1,7 @@
+interface:
+  display_name: "XzY Intelligence"
+  short_description: "Research and storyboard Aarav and Gurumata episodes"
+  default_prompt: "Use $xzy-intelligence to investigate an XzY episode idea and prepare a timed storyboard for review."
+
+policy:
+  allow_implicit_invocation: true
