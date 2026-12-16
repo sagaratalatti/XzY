@@ -9,8 +9,8 @@ Use episodes/EPnnn-topic/ under the project. Start with the [manifest](../templa
 | 3 | script/dialogue.md | Words, emotional arc and estimated time |
 | 4 | characters/direction.md | Proposed appearance, voice and continuity. Actual asset approval remains pending. |
 | 5 | script/storyboard.md and script/production-sheet.md | Shot order, timing, prompt and proposed route |
-| 6 | Future sample, budget and scene set | Approve spend before it occurs, then sample before full generation |
-| 7 | Future landscape and portrait rough cuts | Timestamped revision requests |
-| 8 | Future exports and QC report | Accept named versions. Publishing needs separate authorization. |
+| 6 | Sample, budget and scene set after [integration checks](tool-directory.md) | Approve spend before it occurs, then sample before full generation |
+| 7 | Landscape and portrait rough cuts | Accept both cuts or request timestamped revisions |
+| 8 | Final exports, checksums and [QC report](../references/production-standards.md) | Accept named versions. Publishing needs separate authorization. |
 
 Use [review protocol](review-protocol.md) for stages 1–5. Stop at each decision in normal episode work. If asked for a prototype or preview, later drafts can coexist without advancing a decision. No revision of this skill can approve on the user's behalf.

@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 from unittest.mock import patch
 
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".agents/skills/xzy-intelligence"
 sys.path.insert(0, str(SKILL / "scripts"))
 import gunik
+import production
 import workflow
 
 
@@ -20,7 +22,10 @@ class EpisodeTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.ep = Path(tmp.name) / "episode"
-        shutil.copytree(ROOT / "episodes/EP001-who-is-the-doer", self.ep)
+        shutil.copytree(
+            ROOT / "episodes/EP001-who-is-the-doer", self.ep,
+            ignore=shutil.ignore_patterns("audio", "production"),
+        )
         self.manifest = self.ep / "episode-manifest.json"
         data = json.loads(self.manifest.read_text())
         data["approvals"] = {}
@@ -49,6 +54,34 @@ class EpisodeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             workflow.review(self.ep, decision)
         self.assertEqual(json.loads(self.manifest.read_text())["approvals"], {})
+
+    def test_production_cues_require_current_approvals(self):
+        with self.assertRaisesRegex(ValueError, "Pending review 1"):
+            production.cues(self.ep)
+        for _ in range(5):
+            workflow.review(self.ep, workflow.review(self.ep).split()[-2:])
+        cues = production.cues(self.ep)
+        self.assertEqual([row[7] for row in cues], [f"L{i:02}.wav" for i in range(1, 10)])
+        self.assertEqual(cues[-1][4:9], ["53", "58", "60", "L09.wav", "pending"])
+        board = self.ep / "script/storyboard.md"
+        board.write_text(board.read_text() + "\nChanged ending\n")
+        with self.assertRaisesRegex(ValueError, "Pending review 5"):
+            production.cues(self.ep)
+
+    def test_recordings_respect_final_silence(self):
+        for _ in range(5):
+            workflow.review(self.ep, workflow.review(self.ep).split()[-2:])
+        audio = self.ep / "audio/L09.wav"
+        audio.parent.mkdir(exist_ok=True)
+        for frames in (40000, 40001, 0):
+            with wave.open(str(audio), "wb") as track:
+                track.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+                track.writeframes(bytes(frames * 2))
+            if frames == 40000:
+                self.assertEqual(production.cues(self.ep)[-1][8], 5.0)
+            else:
+                with self.assertRaisesRegex(ValueError, "L09"):
+                    production.cues(self.ep)
 
     def test_missing_artifacts(self):
         workflow.review(self.ep, workflow.review(self.ep).split()[-2:])

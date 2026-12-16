@@ -1,0 +1,16 @@
+# Local environments and credentials
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Private pilot assets, provider records and working renders
+/episodes/*/audio/
+/episodes/*/characters/references/
+/episodes/*/characters/visual-review.md
+/episodes/*/characters/voice-audition.md
+/episodes/*/reviews/production-local.md
+/episodes/*/production/*
+!/episodes/*/production/cues.csv

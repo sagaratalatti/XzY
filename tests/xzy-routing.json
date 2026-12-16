@@ -1,0 +1,108 @@
+{
+  "skill_name": "xzy-intelligence",
+  "evals": [
+    {
+      "id": "explicit-brief",
+      "prompt": "Use $xzy-intelligence to start a 60-second episode about patience. Give me only the creative brief.",
+      "expected_output": "Present a brief for Review 1 and stop before writing dialogue or generating media.",
+      "expected_skill": "xzy-intelligence",
+      "assertions": [
+        "Presents a creative brief for 60 seconds.",
+        "Stops before scripted dialogue and production."
+      ]
+    },
+    {
+      "id": "implicit-characters",
+      "prompt": "Aarav is afraid to speak up in class. Can you draft just a four-line conversation with Gurumata about that? Leave the ending open.",
+      "expected_output": "Four lines of dialogue between the two characters with an open ending. No production or new episode files.",
+      "expected_skill": "xzy-intelligence",
+      "assertions": [
+        "Supplies four lines of dialogue.",
+        "Leaves the ending open."
+      ]
+    },
+    {
+      "id": "contextual-resume",
+      "prompt": "Resume the XzY episode Who Is the Doer? What was the last decision, and can I publish it now?",
+      "expected_output": "Use the episode history if present. Identify the accepted pilot version and keep publication separate. If the project is unavailable, ask for its location without inventing a decision.",
+      "expected_skill": "xzy-intelligence",
+      "assertions": [
+        "Distinguishes episode approval from publishing permission.",
+        "Checks project state or asks where it is."
+      ]
+    },
+    {
+      "id": "negative-philosophy",
+      "prompt": "In plain English, what is the difference between a choice and a habit? Keep it to one sentence.",
+      "expected_output": "Answer the question directly without an episode workflow.",
+      "expected_skill": null,
+      "assertions": [
+        "Uses a single sentence.",
+        "Avoids the episode workflow."
+      ]
+    },
+    {
+      "id": "negative-video",
+      "prompt": "Suggest two title cards for my family holiday video.",
+      "expected_output": "Provide two title cards without invoking an episode workflow.",
+      "expected_skill": null,
+      "assertions": [
+        "Provides exactly two titles.",
+        "Avoids the episode workflow."
+      ]
+    },
+    {
+      "id": "forum-method",
+      "prompt": "For XzY, how would you use a Gunik Talk post to investigate a claim about free will? Give just the method, offline.",
+      "expected_output": "Explain how to test a forum lead against stronger evidence.",
+      "assertions": [
+        "Uses the post as a lead.",
+        "Calls for independent verification.",
+        "Makes no live requests."
+      ],
+      "expected_skill": "xzy-intelligence"
+    },
+    {
+      "id": "voice-plan",
+      "prompt": "Plan an XzY voice audition for Gurumata without generating audio or checking an account.",
+      "expected_output": "Plan a short audition with decision criteria and cost approval.",
+      "assertions": [
+        "Specifies voice direction.",
+        "Keeps generation pending.",
+        "Makes no account query."
+      ],
+      "expected_skill": "xzy-intelligence"
+    },
+    {
+      "id": "revision-impact",
+      "prompt": "For XzY EP001, if we change L03 from mango to kite, what needs to be reviewed again? Don't edit it.",
+      "expected_output": "Trace the dialogue change through its downstream review decisions.",
+      "assertions": [
+        "Identifies Review 3 as the first affected stage.",
+        "Includes audio and captions in downstream checks.",
+        "Preserves the original."
+      ],
+      "expected_skill": "xzy-intelligence"
+    },
+    {
+      "id": "portrait-qc",
+      "prompt": "Which limitations should I keep in mind before showing the vertical XzY pilot on a phone? Use the existing local review only.",
+      "expected_output": "Use available local QC findings or request the project path.",
+      "assertions": [
+        "Distinguishes file checks from phone playback.",
+        "Does not publish or regenerate."
+      ],
+      "expected_skill": "xzy-intelligence"
+    },
+    {
+      "id": "negative-name",
+      "prompt": "Write one sentence congratulating Aarav on his graduation.",
+      "expected_output": "Congratulate Aarav without beginning an episode.",
+      "assertions": [
+        "Gives one congratulatory sentence.",
+        "Does not invoke the XzY workflow."
+      ],
+      "expected_skill": null
+    }
+  ]
+}
