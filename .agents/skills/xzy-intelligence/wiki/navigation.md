@@ -36,6 +36,8 @@ Use [research](#investigate) for new assertions. For full episodes continue to [
 
 ## Plan production
 
+After Review 5, follow [integration checks](tool-directory.md) and use the relevant vendor procedure below.
+
 - [TalkingPhotos](../subskills/05-production/talkingphotos.md) to plan a single speaking character.
 - [Google Flow](../subskills/05-production/google-flow.md) to plan interacting characters.
 - [VideoExpress](../subskills/05-production/videoexpress.md) to plan an insert or supporting motion.

@@ -13,6 +13,7 @@ STAGES = [
     ("script/storyboard.md", "script/production-sheet.md"),
 ]
 GRADES = {"Established", "Probable", "Interpretative", "Speculative", "Unresolved", "Falsified"}
+APPROVED = "Reviews 1–5 recorded. Production remains separate."
 
 
 def rows(path, prefix, width):
@@ -122,7 +123,7 @@ def review(folder, approve=None, full=False):
         return f"Recorded review {number} {digest}"
     if approve:
         raise ValueError("No pending storyboard reviews")
-    return pending or "Reviews 1–5 recorded. Production remains separate."
+    return pending or APPROVED
 
 
 if __name__ == "__main__":

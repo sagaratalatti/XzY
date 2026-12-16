@@ -7,5 +7,5 @@ Keep reusable decisions here and working drafts in episodes/. Search by topic, c
 | characters, voice-profiles, visual-references | [Aarav and Gurumata](characters/aarav-and-gurumata.md) |
 | philosophical-concepts, scientific-research | [Agency and doership](philosophical-concepts/agency.md) |
 | verified-sources | [EP001 source register](../episodes/EP001-who-is-the-doer/research/sources.md) with discussion leads kept separate |
-| previous-episodes | [EP001 draft](../episodes/EP001-who-is-the-doer/brief.md) |
+| previous-episodes | [EP001 approved pilot](../episodes/EP001-who-is-the-doer/reviews/feedback-log.md) |
 | creative-decisions, corrections, user-preferences | [Project scope](creative-decisions/scope.md) and [episode feedback](../episodes/EP001-who-is-the-doer/reviews/feedback-log.md) |
